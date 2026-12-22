@@ -1,14 +1,34 @@
-# React
+# Golden Crust Bakery
 
-A starting point for a React project.
+A polished frontend-only bakery shop built with React, Vite, Redux Toolkit, and plain CSS. Browse small-batch breads and pastries, save favorites, build a basket, create a local demo account, and simulate checkout.
 
-## Status
+## Run locally
 
-This repository is currently initialized with project documentation and is ready for the React application code to be added.
+```bash
+npm install
+npm run dev
+```
 
-## Getting started
+Open the local URL shown by Vite. Create a production build with `npm run build`, or run the unit tests with `npm test`.
 
-Once the application files and package manifest are added, install dependencies and start the development server using the commands documented by that application.
+## Pages
+
+- `/` — bakery home page with featured and popular bakes
+- `/shop` — searchable, filterable, sortable product catalog
+- `/product/:id` — product details and quantity selection
+- `/favorites` — saved products
+- `/cart` — basket management and totals
+- `/login` and `/register` — local educational demo authentication
+- `/account` — current demo account and saved-state summary
+- `/checkout` — validated frontend-only checkout form
+- `/order-success` — simulated order confirmation
+
+## Implementation notes
+
+- Cart and favorites use Redux Toolkit slices and persist in LocalStorage.
+- Demo accounts and the login session use LocalStorage through `AuthContext`.
+- No backend, database, API server, or external authentication provider is used.
+- Authentication is only an educational browser demo; passwords are stored locally and are not securely protected.
 
 ## Repository
 
