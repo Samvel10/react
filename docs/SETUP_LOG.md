@@ -120,3 +120,11 @@
 - Commands: `npm test -- src/i18n/translations.test.js` (2 tests passed); `npm test`; `npm run build`.
 - Rationale: Keep one component tree while making English and Eastern Armenian equally available, with stable keys for dynamic validation and product content.
 - Result: 8 tests passed across 3 test files; Vite production build passed with 77 transformed modules. Language selection persists under `golden-crust-language` and updates the document language.
+
+## 2026-12-22T10:38:00+04:00
+
+- Step: Completed the final bilingual accessibility pass and verification.
+- Files: Localized quantity-control labels and added English/Armenian language-switch metadata.
+- Commands: `npm test`; `npm run build`; `git diff --check`.
+- Rationale: Ensure the language feature covers accessible controls as well as visible copy and does not regress existing behavior.
+- Result: 8 tests passed, production build passed with 77 transformed modules, and the diff check reported no whitespace errors.
