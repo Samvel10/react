@@ -1,18 +1,20 @@
 import { Link } from 'react-router-dom'
+import { useLanguage } from '../context/LanguageContext'
 
 export default function Footer() {
+  const { t } = useLanguage()
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
         <div className="footer-brand">
-          <div className="brand footer-brand-lockup"><span className="brand-mark">GC</span><span><strong>Golden Crust</strong><em>Bakery &amp; Pantry</em></span></div>
-          <p>Slow mornings, warm loaves, and a little sweetness for every table.</p>
+          <div className="brand footer-brand-lockup"><span className="brand-mark">GC</span><span><strong>Golden Crust</strong><em>{t('brandTagline')}</em></span></div>
+          <p>{t('footer.description')}</p>
         </div>
-        <div><h3>Explore</h3><Link to="/shop">Shop all</Link><Link to="/favorites">Your favorites</Link><Link to="/account">Your account</Link></div>
-        <div><h3>Visit us</h3><p>24 Willow Lane<br />Brookside, NY 10012</p><p>Mon–Sat · 7am–6pm</p></div>
-        <div><h3>Say hello</h3><p>hello@goldencrust.com</p><p>(212) 555-0147</p><div className="footer-socials"><span>ig</span><span>fb</span><span>in</span></div></div>
+        <div><h3>{t('footer.explore')}</h3><Link to="/shop">{t('footer.shopAll')}</Link><Link to="/favorites">{t('footer.saved')}</Link><Link to="/account">{t('footer.account')}</Link></div>
+        <div><h3>{t('footer.visit')}</h3><p>{t('footer.address')}<br />{t('footer.city')}</p><p>{t('footer.hours')}</p></div>
+        <div><h3>{t('footer.sayHello')}</h3><p>hello@goldencrust.com</p><p>(212) 555-0147</p><div className="footer-socials"><span>ig</span><span>fb</span><span>in</span></div></div>
       </div>
-      <div className="container footer-bottom"><span>© 2025 Golden Crust Bakery</span><span>Made with care, one batch at a time.</span></div>
+      <div className="container footer-bottom"><span>© 2025 Golden Crust Bakery</span><span>{t('footer.made')}</span></div>
     </footer>
   )
 }

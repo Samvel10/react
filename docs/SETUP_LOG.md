@@ -105,3 +105,26 @@
 - Commands: `curl --fail --silent --show-error http://127.0.0.1:5173/`; `npm test`; `npm run build`; `git diff --cached --check`; `git push -u origin feature/golden-crust-bakery`; `review-package` for the branch range.
 - Rationale: Verify the dev server responds, prove the application compiles and tests pass, inspect the full branch diff, and publish the requested work to GitHub.
 - Result: Vite HTML responded successfully; 6/6 unit tests passed; production build passed with 74 transformed modules; the branch was pushed to GitHub and a review package was generated for 4 commits.
+
+## 2026-12-22T10:30:00+04:00
+
+- Step: Inspected the existing English-only copy and prepared the bilingual implementation branch and plan.
+- Commands: `git status --short --branch`; `find src -maxdepth 3 -type f`; `git switch -c feature/armenian-english-i18n`.
+- Rationale: Add Armenian without duplicating pages, while preserving English as the default and keeping the feature isolated from the previous branch.
+- Result: Created `feature/armenian-english-i18n`, the translation implementation plan, and RED tests for dictionary lookup and product localization.
+
+## 2026-12-22T10:35:00+04:00
+
+- Step: Implemented the bilingual translation foundation and localized UI.
+- Files: Added `src/i18n/translations.js`, `src/context/LanguageContext.jsx`, `src/components/LanguageSwitch.jsx`, translation tests; updated shared components, every page, validation keys, and responsive language-switch styling.
+- Commands: `npm test -- src/i18n/translations.test.js` (2 tests passed); `npm test`; `npm run build`.
+- Rationale: Keep one component tree while making English and Eastern Armenian equally available, with stable keys for dynamic validation and product content.
+- Result: 8 tests passed across 3 test files; Vite production build passed with 77 transformed modules. Language selection persists under `golden-crust-language` and updates the document language.
+
+## 2026-12-22T10:38:00+04:00
+
+- Step: Completed the final bilingual accessibility pass and verification.
+- Files: Localized quantity-control labels and added English/Armenian language-switch metadata.
+- Commands: `npm test`; `npm run build`; `git diff --check`.
+- Rationale: Ensure the language feature covers accessible controls as well as visible copy and does not regress existing behavior.
+- Result: 8 tests passed, production build passed with 77 transformed modules, and the diff check reported no whitespace errors.

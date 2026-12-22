@@ -13,7 +13,7 @@ export function AuthProvider({ children }) {
 
   const register = ({ fullName, email, password }) => {
     const accounts = readStorage('golden-crust-accounts', [])
-    if (accounts.some((account) => account.email === email.toLowerCase())) return { error: 'An account with this email already exists.' }
+    if (accounts.some((account) => account.email === email.toLowerCase())) return { error: 'validation.duplicate' }
     const account = { fullName: fullName.trim(), email: email.toLowerCase(), password }
     writeStorage('golden-crust-accounts', [...accounts, account])
     setUser({ fullName: account.fullName, email: account.email })
@@ -23,7 +23,7 @@ export function AuthProvider({ children }) {
   const login = ({ email, password }) => {
     const accounts = readStorage('golden-crust-accounts', [])
     const account = accounts.find((candidate) => candidate.email === email.toLowerCase() && candidate.password === password)
-    if (!account) return { error: 'We could not match that email and password.' }
+    if (!account) return { error: 'validation.login' }
     setUser({ fullName: account.fullName, email: account.email })
     return { success: true }
   }
