@@ -85,3 +85,16 @@
 - Commands: `npm test`; `npm run build`.
 - Rationale: Finish all requested interactions with local-only state and explicit educational authentication messaging.
 - Result: Unit suite passed with 6 tests; Vite production build passed with 74 transformed modules.
+
+## 2026-12-22T10:20:00+04:00
+
+- Step: Started the Vite dev server and attempted browser verification.
+- Commands: `npm run dev -- --host 0.0.0.0`; attempted browser navigation to `http://localhost:5173/` and `http://192.168.166.104:5173/`.
+- Rationale: Verify the rendered application and main user flows in a live browser where available.
+- Result: Vite served successfully on port 5173. Browser verification was blocked by the connected browser's network policy, which requested a Codex desktop update for local-network attachment. No browser-side claim is made from this blocked attempt.
+
+## 2026-12-22T10:22:00+04:00
+
+- Step: Updated the project README with run instructions, route list, architecture notes, and the local-demo authentication disclaimer.
+- Rationale: Make the completed college project understandable and runnable from GitHub without adding unnecessary documentation files.
+- Result: README now documents `npm install`, `npm run dev`, `npm run build`, `npm test`, all main routes, and the frontend-only constraints.
