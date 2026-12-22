@@ -9,23 +9,23 @@ describe('validation helpers', () => {
 
   it('returns registration errors for missing and mismatched fields', () => {
     expect(validateRegistration({ fullName: '', email: 'bad', password: '123', confirmPassword: '456' })).toEqual({
-      fullName: 'Full name is required.',
-      email: 'Enter a valid email address.',
-      password: 'Password must be at least 6 characters.',
-      confirmPassword: 'Passwords do not match.',
+      fullName: 'validation.fullName',
+      email: 'validation.email',
+      password: 'validation.password',
+      confirmPassword: 'validation.mismatch',
     })
   })
 
   it('requires login credentials and checkout contact details', () => {
     expect(validateLogin({ email: '', password: '' })).toEqual({
-      email: 'Email is required.',
-      password: 'Password is required.',
+      email: 'validation.emailRequired',
+      password: 'validation.passwordRequired',
     })
     expect(validateCheckout({ fullName: '', email: 'bad', phone: '', address: '' })).toEqual({
-      fullName: 'Full name is required.',
-      email: 'Enter a valid email address.',
-      phone: 'Phone number is required.',
-      address: 'Delivery address is required.',
+      fullName: 'validation.fullName',
+      email: 'validation.email',
+      phone: 'validation.phone',
+      address: 'validation.address',
     })
   })
 })
