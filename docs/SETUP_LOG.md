@@ -69,3 +69,11 @@
 - Commands: `npm install`; `npm test` (first run failed because the planned modules did not exist); implementation edits; `npm test` (6 tests passed).
 - Rationale: Establish shared state and validation contracts before building screens, following the test-first workflow.
 - Result: Foundation tests are GREEN: 2 test files, 6 tests passed. `npm install` reported 8 existing audit findings from the dependency tree; no forced audit fix was applied because it could introduce breaking changes.
+
+## 2026-12-22T10:10:00+04:00
+
+- Step: Built the shared site shell and catalog experience.
+- Files: Added layout, header, footer, product card/grid, quantity control, protected-route shell, Home, Shop, Product Details, Not Found, and responsive global CSS; wired the initial route table.
+- Commands: `npm test`; `npm run build`.
+- Rationale: Deliver the visual bakery identity and a working browse/search/filter/detail flow before adding account and checkout screens.
+- Result: Unit suite passed with 6 tests; Vite production build passed and generated `dist/` successfully.
