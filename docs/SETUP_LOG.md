@@ -77,3 +77,11 @@
 - Commands: `npm test`; `npm run build`.
 - Rationale: Deliver the visual bakery identity and a working browse/search/filter/detail flow before adding account and checkout screens.
 - Result: Unit suite passed with 6 tests; Vite production build passed and generated `dist/` successfully.
+
+## 2026-12-22T10:15:00+04:00
+
+- Step: Implemented the complete user-flow layer.
+- Files: Added Favorites, Cart, Login, Register, Account, Checkout, Order Success pages; replaced protected placeholders with real routes; added form, cart, account, checkout, and success styling.
+- Commands: `npm test`; `npm run build`.
+- Rationale: Finish all requested interactions with local-only state and explicit educational authentication messaging.
+- Result: Unit suite passed with 6 tests; Vite production build passed with 74 transformed modules.
